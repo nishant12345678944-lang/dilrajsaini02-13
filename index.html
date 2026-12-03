@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PANKAJ BAHRDWAJ | Stock Market Analysis &amp; Trading Insights</title>
+<meta name="description" content="Join PANKAJ BAHRDWAJ Telegram channel for daily stock market analysis, Nifty & Bank Nifty levels, swing trading ideas and live market updates." />
+
+<!-- ================= META PIXEL CODE ================= -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1678840157271838');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1678840157271838&ev=PageView&noscript=1"
+/></noscript>
+<!-- ================= END META PIXEL CODE ================= -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#070b12;
+  --bg-2:#0b1220;
+  --card:rgba(255,255,255,.045);
+  --stroke:rgba(255,255,255,.09);
+  --green:#00d09c;
+  --green-dark:#00a87d;
+  --gold:#f5b301;
+  --text:#eaf0f7;
+  --muted:#95a3b8;
+  --radius:18px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- BACKGROUND GLOWS ---------- */
+body::before{
+  content:"";
+  position:fixed;inset:0;z-index:-2;
+  background:
+    radial-gradient(900px 500px at 12% -8%, rgba(0,208,156,.16), transparent 60%),
+    radial-gradient(800px 480px at 92% 4%, rgba(245,179,1,.10), transparent 62%),
+    radial-gradient(900px 600px at 50% 108%, rgba(0,208,156,.10), transparent 65%),
+    linear-gradient(180deg,#070b12 0%,#080d16 50%,#070b12 100%);
+}
+body::after{
+  content:"";
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(circle at 50% 30%,#000 0%,transparent 78%);
+  -webkit-mask-image:radial-gradient(circle at 50% 30%,#000 0%,transparent 78%);
+}
+
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* ---------- TICKER STRIP ---------- */
+.ticker{
+  position:relative;
+  border-bottom:1px solid var(--stroke);
+  background:rgba(255,255,255,.03);
+  overflow:hidden;
+  padding:9px 0;
+}
+.ticker-track{
+  display:flex;gap:34px;width:max-content;
+  animation:scrollX 26s linear infinite;
+  font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);font-weight:600;white-space:nowrap;
+}
+.ticker-track span{display:inline-flex;align-items:center;gap:9px}
+.ticker-track i{
+  width:6px;height:6px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 10px var(--green);font-style:normal;
+}
+.ticker-track i.gold{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+@keyframes scrollX{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- HEADER ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  background:rgba(7,11,18,.72);
+  border-bottom:1px solid var(--stroke);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;padding:12px 0;
+}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+.logo-wrap{
+  position:relative;width:46px;height:46px;border-radius:14px;flex:0 0 auto;
+  background:linear-gradient(145deg,rgba(0,208,156,.20),rgba(245,179,1,.16));
+  border:1px solid rgba(0,208,156,.35);
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  box-shadow:0 0 22px rgba(0,208,156,.22);
+}
+.logo-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.logo-fallback{
+  font-size:15px;font-weight:800;letter-spacing:.5px;
+  background:linear-gradient(90deg,var(--green),var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15}
+.brand-txt strong{font-size:15.5px;font-weight:800;letter-spacing:.5px}
+.brand-txt small{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* ---------- BUTTONS ---------- */
+.btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  gap:10px;border:none;cursor:pointer;text-decoration:none;
+  font-family:inherit;font-weight:800;letter-spacing:.3px;
+  border-radius:14px;color:#04120e;
+  background:linear-gradient(135deg,#00e6ad 0%,#00c48f 55%,#00b482 100%);
+  transition:transform .22s ease, filter .22s ease;
+  isolation:isolate;
+}
+.btn svg{width:19px;height:19px;flex:0 0 auto}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.btn:active{transform:translateY(0) scale(.985)}
+
+/* BLINKING / PULSING EFFECT */
+.btn-blink{animation:blinkPulse 1.5s ease-in-out infinite}
+@keyframes blinkPulse{
+  0%,100%{
+    box-shadow:0 0 0 0 rgba(0,208,156,.55), 0 10px 26px rgba(0,208,156,.35);
+    transform:scale(1);
+  }
+  50%{
+    box-shadow:0 0 0 16px rgba(0,208,156,0), 0 14px 34px rgba(0,208,156,.55);
+    transform:scale(1.035);
+  }
+}
+.btn-sm{padding:11px 20px;font-size:13.5px;border-radius:12px}
+.btn-lg{padding:18px 40px;font-size:16.5px;border-radius:16px}
+.btn-lg svg{width:22px;height:22px}
+
+/* ---------- HERO ---------- */
+.hero{padding:64px 0 56px;position:relative}
+.hero-grid{
+  display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center;
+}
+.pill{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:7px 15px;border-radius:100px;
+  background:rgba(0,208,156,.10);
+  border:1px solid rgba(0,208,156,.32);
+  font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:#6ef0cd;margin-bottom:22px;
+}
+.pill .dot{
+  width:7px;height:7px;border-radius:50%;background:var(--green);
+  box-shadow:0 0 0 0 rgba(0,208,156,.7);
+  animation:dotBlink 1.4s ease-in-out infinite;
+}
+@keyframes dotBlink{
+  0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(0,208,156,.7)}
+  50%{opacity:.35;box-shadow:0 0 0 7px rgba(0,208,156,0)}
+}
+
+h1{
+  font-size:clamp(2.05rem,4.6vw,3.55rem);
+  line-height:1.1;font-weight:800;letter-spacing:-.02em;
+  margin-bottom:20px;
+}
+h1 .grad{
+  background:linear-gradient(95deg,#00e6ad 0%,#8ef5d6 40%,#f5b301 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hero p.lead{
+  font-size:16.5px;color:var(--muted);max-width:540px;margin-bottom:30px;
+}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-bottom:26px}
+.cta-note{
+  font-size:13px;color:var(--muted);
+  display:flex;align-items:center;gap:8px;
+}
+.cta-note b{color:var(--green);font-weight:700}
+
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
+  padding-top:26px;border-top:1px solid var(--stroke);max-width:560px;
+}
+.stat b{
+  display:block;font-size:20px;font-weight:800;
+  background:linear-gradient(90deg,#fff,#9be8d3);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.stat span{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* ---------- HERO CARD ---------- */
+.hero-card{
+  position:relative;
+  border-radius:22px;padding:26px;
+  background:linear-gradient(160deg,rgba(255,255,255,.075),rgba(255,255,255,.02));
+  border:1px solid var(--stroke);
+  box-shadow:0 30px 70px -30px rgba(0,0,0,.9), inset 0 1px 0 rgba(255,255,255,.07);
+  backdrop-filter:blur(10px);
+}
+.hero-card::before{
+  content:"";position:absolute;inset:-1px;border-radius:23px;z-index:-1;
+  background:linear-gradient(150deg,rgba(0,208,156,.5),transparent 42%,rgba(245,179,1,.35));
+  opacity:.55;filter:blur(14px);
+}
+.hc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.hc-head span{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.live{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:800;letter-spacing:.1em;color:#5ef2c8}
+.live i{width:7px;height:7px;border-radius:50%;background:#00e6ad;animation:dotBlink 1.3s infinite}
+
+.row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 0;border-bottom:1px dashed rgba(255,255,255,.075);
+}
+.row:last-child{border-bottom:none}
+.row .name{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:600}
+.row .ico{
+  width:32px;height:32px;border-radius:9px;display:grid;place-items:center;
+  font-size:11px;font-weight:800;color:#04120e;
+  background:linear-gradient(140deg,#00e6ad,#00b482);
+}
+.row .ico.g{background:linear-gradient(140deg,#f5b301,#e09a00)}
+.row .val{font-size:13.5px;font-weight:700;color:#8ef5d6}
+.row .val.up::before{content:"▲ ";font-size:10px}
+.row .val.gold{color:#f7c94a}
+
+/* ---------- SECTIONS ---------- */
+section{padding:76px 0}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 48px}
+.sec-tag{
+  font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--green);font-weight:800;margin-bottom:12px;display:block;
+}
+h2{
+  font-size:clamp(1.6rem,3.2vw,2.35rem);
+  font-weight:800;letter-spacing:-.015em;line-height:1.18;margin-bottom:14px;
+}
+.sec-head p{color:var(--muted);font-size:15.5px}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{
+  padding:26px 24px;border-radius:var(--radius);
+  background:var(--card);border:1px solid var(--stroke);
+  transition:transform .28s ease,border-color .28s ease,background .28s ease;
+  position:relative;overflow:hidden;
+}
+.card::after{
+  content:"";position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(0,208,156,.85),transparent);
+  opacity:0;transition:opacity .28s;
+}
+.card:hover{transform:translateY(-6px);border-color:rgba(0,208,156,.35);background:rgba(255,255,255,.065)}
+.card:hover::after{opacity:1}
+.card .ic{
+  width:48px;height:48px;border-radius:13px;display:grid;place-items:center;
+  margin-bottom:16px;font-size:21px;
+  background:linear-gradient(145deg,rgba(0,208,156,.18),rgba(245,179,1,.10));
+  border:1px solid rgba(0,208,156,.26);
+}
+.card h3{font-size:16.5px;font-weight:800;margin-bottom:9px}
+.card p{font-size:14px;color:var(--muted)}
+
+/* ---------- ABOUT ---------- */
+.about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:center}
+.about-visual{
+  position:relative;border-radius:22px;padding:34px;
+  background:linear-gradient(150deg,rgba(0,208,156,.12),rgba(245,179,1,.06));
+  border:1px solid rgba(0,208,156,.22);
+  text-align:center;
+}
+.about-visual .big-logo{
+  width:110px;height:110px;margin:0 auto 20px;border-radius:28px;overflow:hidden;
+  position:relative;display:grid;place-items:center;
+  background:linear-gradient(145deg,rgba(0,208,156,.22),rgba(245,179,1,.16));
+  border:1px solid rgba(0,208,156,.4);
+  box-shadow:0 0 44px rgba(0,208,156,.28);
+}
+.about-visual .big-logo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.about-visual .big-logo span{
+  font-size:30px;font-weight:800;
+  background:linear-gradient(90deg,var(--green),var(--gold));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.about-visual h3{font-size:19px;font-weight:800;margin-bottom:6px}
+.about-visual p{font-size:13px;color:var(--muted)}
+.badges{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-top:20px}
+.badge{
+  font-size:11.5px;font-weight:700;padding:7px 13px;border-radius:100px;
+  background:rgba(255,255,255,.06);border:1px solid var(--stroke);color:#cfe6dd;
+}
+.about-copy h2{margin-bottom:16px}
+.about-copy p{color:var(--muted);font-size:15.5px;margin-bottom:16px}
+.checklist{list-style:none;display:grid;gap:12px;margin-top:22px}
+.checklist li{display:flex;gap:11px;font-size:14.5px;color:#d8e4ef;align-items:flex-start}
+.checklist li::before{
+  content:"✓";flex:0 0 auto;width:21px;height:21px;border-radius:50%;
+  display:grid;place-items:center;font-size:12px;font-weight:900;color:#04120e;
+  background:linear-gradient(140deg,#00e6ad,#00b482);margin-top:2px;
+}
+
+/* ---------- FINAL CTA ---------- */
+.cta-box{
+  position:relative;text-align:center;padding:56px 32px;border-radius:26px;
+  background:linear-gradient(150deg,rgba(0,208,156,.14),rgba(245,179,1,.08),rgba(255,255,255,.03));
+  border:1px solid rgba(0,208,156,.26);
+  overflow:hidden;
+}
+.cta-box::before{
+  content:"";position:absolute;width:420px;height:420px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,208,156,.28),transparent 70%);
+  top:-190px;left:50%;transform:translateX(-50%);pointer-events:none;
+}
+.cta-box h2{position:relative;margin-bottom:14px}
+.cta-box p{position:relative;color:var(--muted);max-width:560px;margin:0 auto 30px;font-size:15.5px}
+.cta-box .btn{position:relative}
+
+/* ---------- FOOTER ---------- */
+footer{
+  border-top:1px solid var(--stroke);
+  padding:40px 0 32px;margin-top:10px;
+  background:rgba(255,255,255,.02);
+}
+.foot-top{
+  display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;
+  padding-bottom:24px;border-bottom:1px solid var(--stroke);margin-bottom:22px;
+}
+.foot-brand{display:flex;align-items:center;gap:12px}
+.foot-brand strong{font-size:14.5px;font-weight:800;letter-spacing:.4px;display:block}
+.foot-brand small{font-size:11px;color:var(--muted);letter-spacing:.16em;text-transform:uppercase}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap}
+.foot-links a{color:var(--muted);text-decoration:none;font-size:13.5px;font-weight:600;transition:color .2s}
+.foot-links a:hover{color:var(--green)}
+.disclaimer{
+  font-size:11.8px;color:#6f7d92;line-height:1.75;text-align:center;
+  max-width:900px;margin:0 auto;
+}
+.disclaimer strong{color:#93a3b8}
+.copy{text-align:center;font-size:12px;color:#5d6a7d;margin-top:18px}
+
+/* ---------- REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:960px){
+  .hero-grid,.about-grid{grid-template-columns:1fr;gap:40px}
+  .hero{padding:44px 0 40px}
+  .cards{grid-template-columns:1fr 1fr}
+  .hero-stats{max-width:none}
+}
+@media (max-width:640px){
+  .cards{grid-template-columns:1fr}
+  .nav .btn-sm{padding:9px 14px;font-size:12px}
+  .brand-txt strong{font-size:13.5px}
+  .brand-txt small{font-size:9px;letter-spacing:.14em}
+  .logo-wrap{width:40px;height:40px;border-radius:12px}
+  section{padding:56px 0}
+  .btn-lg{width:100%;padding:17px 24px;font-size:15.5px}
+  .hero-cta{flex-direction:column;align-items:stretch;gap:14px}
+  .cta-note{justify-content:center;text-align:center}
+  .hero-stats{gap:10px}
+  .stat b{font-size:17px}
+  .stat span{font-size:10px}
+  .cta-box{padding:40px 20px}
+  .foot-top{justify-content:center;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span><i></i> NIFTY 50</span><span><i class="gold"></i> BANK NIFTY</span>
+    <span><i></i> SENSEX</span><span><i class="gold"></i> FINNIFTY</span>
+    <span><i></i> SWING TRADING</span><span><i class="gold"></i> OPTIONS</span>
+    <span><i></i> INTRADAY SETUPS</span><span><i class="gold"></i> MARKET ANALYSIS</span>
+    <span><i></i> NIFTY 50</span><span><i class="gold"></i> BANK NIFTY</span>
+    <span><i></i> SENSEX</span><span><i class="gold"></i> FINNIFTY</span>
+    <span><i></i> SWING TRADING</span><span><i class="gold"></i> OPTIONS</span>
+    <span><i></i> INTRADAY SETUPS</span><span><i class="gold"></i> MARKET ANALYSIS</span>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header>
+  <div class="wrap">
+    <div class="nav">
+      <a href="#" class="brand">
+        <div class="logo-wrap">
+          <span class="logo-fallback">PB</span>
+          <img src="https://i.ibb.co/B2jpchsg/logo.png" alt="PANKAJ BAHRDWAJ Logo" onerror="this.remove()">
+        </div>
+        <div class="brand-txt">
+          <strong>PANKAJ BAHRDWAJ</strong>
+          <small>Stock Market Analysis</small>
+        </div>
+      </a>
+
+      <!-- JOIN BUTTON 1 -->
+      <a class="btn btn-sm btn-blink"
+         href="https://t.me/+7E8vI7oAXqc1YWU1"
+         target="_blank" rel="noopener nofollow">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3a1.3 1.3 0 0 0-1.32-.2L3.4 11.06c-.9.35-.86 1.65.06 1.94l4.2 1.32 1.6 5.05c.26.8 1.3.98 1.83.31l2.3-2.9 4.2 3.1c.66.49 1.6.14 1.78-.66l3.1-14.24a1.3 1.3 0 0 0-.53-.68ZM9.5 14.06l8.1-5.36-6.5 6.2-.3 3.05-1.3-3.89Z"/></svg>
+        Join Telegram
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+
+      <div class="hero-left reveal">
+        <div class="pill"><span class="dot"></span> Free Telegram Channel</div>
+
+        <h1>Trade Smarter With <span class="grad">Daily Stock Market Analysis</span></h1>
+
+        <p class="lead">
+          Get expert Nifty &amp; Bank Nifty levels, swing trading ideas, intraday setups
+          aur live market updates — seedha aapke Telegram par, bilkul free.
+        </p>
+
+        <div class="hero-cta">
+          <!-- JOIN BUTTON 2 -->
+          <a class="btn btn-lg btn-blink"
+             href="https://t.me/+7E8vI7oAXqc1YWU1"
+             target="_blank" rel="noopener nofollow">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3a1.3 1.3 0 0 0-1.32-.2L3.4 11.06c-.9.35-.86 1.65.06 1.94l4.2 1.32 1.6 5.05c.26.8 1.3.98 1.83.31l2.3-2.9 4.2 3.1c.66.49 1.6.14 1.78-.66l3.1-14.24a1.3 1.3 0 0 0-.53-.68ZM9.5 14.06l8.1-5.36-6.5 6.2-.3 3.05-1.3-3.89Z"/></svg>
+            Join Telegram Channel
+          </a>
+        </div>
+
+        <div class="cta-note">
+          <span>🔒</span> <span>100% Free &nbsp;•&nbsp; <b>No Payment Required</b></span>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat"><b>Daily</b><span>Market Analysis</span></div>
+          <div class="stat"><b>Live</b><span>Trade Updates</span></div>
+          <div class="stat"><b>Free</b><span>Channel Access</span></div>
+        </div>
+      </div>
+
+      <div class="hero-right reveal">
+        <div class="hero-card">
+          <div class="hc-head">
+            <span>Today's Watchlist</span>
+            <span class="live"><i></i> LIVE</span>
+          </div>
+
+          <div class="row">
+            <div class="name"><div class="ico">N</div> NIFTY 50</div>
+            <div class="val up">Analysis</div>
+          </div>
+          <div class="row">
+            <div class="name"><div class="ico">B</div> BANK NIFTY</div>
+            <div class="val up">Analysis</div>
+          </div>
+          <div class="row">
+            <div class="name"><div class="ico g">S</div> SENSEX</div>
+            <div class="val gold up">Levels</div>
+          </div>
+          <div class="row">
+            <div class="name"><div class="ico g">F</div> FINNIFTY</div>
+            <div class="val gold">Setups</div>
+          </div>
+          <div class="row">
+            <div class="name"><div class="ico">O</div> Stock Options</div>
+            <div class="val up">Ideas</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">What You Get</span>
+      <h2>Everything You Need To Trade With Confidence</h2>
+      <p>Structured analysis, clear levels aur practical setups — har trading day ke liye.</p>
+    </div>
+
+    <div class="cards">
+      <div class="card reveal">
+        <div class="ic">📊</div>
+        <h3>Daily Pre-Market Analysis</h3>
+        <p>Market open se pehle Nifty, Bank Nifty aur SENSEX ke important support &amp; resistance levels.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic">🎯</div>
+        <h3>Intraday &amp; Swing Setups</h3>
+        <p>High-probability trade ideas with entry, target aur stop-loss ka clear structure.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic">⚡</div>
+        <h3>Live Market Updates</h3>
+        <p>Market hours mein important movements aur breaking updates ke instant alerts.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic">📈</div>
+        <h3>Chart Breakdowns</h3>
+        <p>Simple, easy-to-understand chart analysis — price action aur trend ke saath.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic">🧠</div>
+        <h3>Risk Management</h3>
+        <p>Capital protection, position sizing aur discipline par practical guidance.</p>
+      </div>
+      <div class="card reveal">
+        <div class="ic">💬</div>
+        <h3>Community Support</h3>
+        <p>Like-minded traders ke saath connect karein aur market insights share karein.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section>
+  <div class="wrap">
+    <div class="about-grid">
+
+      <div class="about-visual reveal">
+        <div class="big-logo">
+          <span>PB</span>
+          <img src="https://i.ibb.co/B2jpchsg/logo.png" alt="PANKAJ BAHRDWAJ" onerror="this.remove()">
+        </div>
+        <h3>PANKAJ BAHRDWAJ</h3>
+        <p>Stock Market Analyst &amp; Trader</p>
+        <div class="badges">
+          <span class="badge">Price Action</span>
+          <span class="badge">Swing Trading</span>
+          <span class="badge">Nifty &amp; Bank Nifty</span>
+          <span class="badge">Options</span>
+        </div>
+      </div>
+
+      <div class="about-copy reveal">
+        <span class="sec-tag">About The Channel</span>
+        <h2>Simple, Practical &amp; Discipline-First Approach</h2>
+        <p>
+          Stock market mein safalta guesswork se nahi, balki proper analysis aur
+          risk management se aati hai. Is channel ka goal hai aapko clear,
+          no-nonsense market insights dena — bina confusion aur bina hype ke.
+        </p>
+        <p>
+          Yahan aapko milega structured daily analysis, real chart breakdowns
+          aur practical trade planning jo aapke decision-making ko better banaye.
+        </p>
+        <ul class="checklist">
+          <li>Beginner-friendly explanations — har level ke trader ke liye</li>
+          <li>Daily updated levels aur market outlook</li>
+          <li>Focus on discipline &amp; risk management, not blind calls</li>
+          <li>Completely free Telegram channel access</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-box reveal">
+      <h2>Ready To Level Up Your Trading?</h2>
+      <p>
+        Join the PANKAJ BAHRDWAJ Telegram channel today and get daily
+        stock market analysis delivered straight to your phone.
+      </p>
+      <!-- CTA text link only (keeps total join buttons = 2) -->
+      <a class="btn btn-lg btn-blink"
+         href="https://t.me/+7E8vI7oAXqc1YWU1"
+         target="_blank" rel="noopener nofollow">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.94 4.3a1.3 1.3 0 0 0-1.32-.2L3.4 11.06c-.9.35-.86 1.65.06 1.94l4.2 1.32 1.6 5.05c.26.8 1.3.98 1.83.31l2.3-2.9 4.2 3.1c.66.49 1.6.14 1.78-.66l3.1-14.24a1.3 1.3 0 0 0-.53-.68ZM9.5 14.06l8.1-5.36-6.5 6.2-.3 3.05-1.3-3.89Z"/></svg>
+        Join Telegram Channel
+      </a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <div class="logo-wrap" style="width:40px;height:40px;border-radius:12px">
+          <span class="logo-fallback" style="font-size:13px">PB</span>
+          <img src="https://i.ibb.co/B2jpchsg/logo.png" alt="PANKAJ BAHRDWAJ" onerror="this.remove()">
+        </div>
+        <div>
+          <strong>PANKAJ BAHRDWAJ</strong>
+          <small>Stock Market Analysis</small>
+        </div>
+      </div>
+
+      <div class="foot-links">
+        <a href="https://t.me/+7E8vI7oAXqc1YWU1" target="_blank" rel="noopener nofollow">Telegram Channel</a>
+        <a href="#top">Back To Top</a>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      <strong>Risk Disclaimer:</strong> Investments in the securities market are subject to market risks.
+      Please read all the related documents carefully before investing. The content shared on this page
+      and in the Telegram channel is for <strong>educational and informational purposes only</strong> and
+      should not be considered as investment advice, a recommendation, or an offer to buy or sell any security.
+      We are not a SEBI-registered investment advisor. Past performance is not indicative of future results.
+      Please consult your financial advisor before taking any trading or investment decision.
+      <br><br>
+      <strong>Disclaimer:</strong> This website is not a part of Facebook, Instagram, or Meta Platforms Inc.,
+      and is not endorsed by Meta in any way.
+    </p>
+
+    <div class="copy">© <span id="yr"></span> PANKAJ BAHRDWAJ. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+/* Year */
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+/* Scroll reveal */
+(function () {
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    els.forEach(function (el) { el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  els.forEach(function (el, i) {
+    el.style.transitionDelay = (i % 3) * 90 + 'ms';
+    io.observe(el);
+  });
+})();
+
+/* Optional: track Join clicks in Meta Pixel */
+document.querySelectorAll('a[href*="t.me"]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    if (typeof fbq === 'function') {
+      fbq('track', 'Lead', { content_name: 'Telegram Join' });
+    }
+  });
+});
+</script>
+
+</body>
+</html>
